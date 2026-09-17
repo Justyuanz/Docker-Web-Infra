@@ -1,9 +1,5 @@
 FROM debian:bookworm
 
-#RUN = do something while CREATING the image
-#CMD = what should start when a CONTAINER is created from that image
-
-# Update Debian's package list and install the MariaDB server package.
 # MariaDB needs /run/mysqld for runtime files such as its Unix socket.
 # The mariadbd process runs as the Linux user "mysql",
 # so this directory must be writable by that user.

@@ -1,5 +1,6 @@
 COMPOSE = docker compose -f srcs/docker-compose.yml
 
+# Exporting it makes it available to Docker Compose as an env variable.
 DATA_DIR = $(HOME)/data
 export DATA_DIR
 

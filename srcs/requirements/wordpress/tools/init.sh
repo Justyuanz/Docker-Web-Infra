@@ -17,10 +17,11 @@ done
 
 echo "MariaDB is ready."
 
-# Download WordPress only if it is not already there
+# Install the WordPress files baked into the image only if the volume is empty.
+# This keeps container startup independent from external network access.
 if [ ! -f wp-load.php ]; then
-    echo "Downloading WordPress..."
-    wp core download --allow-root
+    echo "Installing WordPress files..."
+    cp -a /usr/src/wordpress/. /var/www/html/
 fi
 
 # Create WordPress database config only if it does not exist
