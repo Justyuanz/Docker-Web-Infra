@@ -6,12 +6,22 @@ set -e
 # WordPress files live here
 cd /var/www/html
 
-# Wait until MariaDB is ready
 echo "Waiting for MariaDB..."
+attempt=0
 
-until mariadb-admin ping -h"mariadb" -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" --silent 2>/dev/null
+until mariadb \
+    --connect-timeout=2 \
+    -h mariadb \
+    -u"$MYSQL_USER" \
+    -p"$MYSQL_PASSWORD" \
+    "$MYSQL_DATABASE" \
+    -e 'SELECT 1' >/dev/null 2>&1
 do
-    echo "MariaDB is not ready yet..."
+    attempt=$((attempt + 1))
+    if [ "$attempt" -ge 30 ]; then
+        echo "MariaDB unavailable after 30 attempts" >&2
+        exit 1
+    fi
     sleep 2
 done
 
