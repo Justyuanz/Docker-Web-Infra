@@ -41,9 +41,8 @@ srcs/.env
 Create the private environment file from the tracked example:
 
 ```bash
-cd srcs
-cp .env.example .env
-chmod u=rw,go= .env
+cp secrets/.env.example srcs/.env
+chmod u=rw,go= srcs/.env
 ```
 
 Then replace every `change_me` value. The variables include:
@@ -349,7 +348,14 @@ make
 curl -k https://jinzhang.42.fr:8443
 ```
 
-After testing, restore the normal configuration:
+WordPress stores its URL in the database, so tell it about the new port:
+
+```bash
+docker compose -f srcs/docker-compose.yml exec wordpress wp option update home https://jinzhang.42.fr:8443 --allow-root
+docker compose -f srcs/docker-compose.yml exec wordpress wp option update siteurl https://jinzhang.42.fr:8443 --allow-root
+```
+
+After testing, restore the normal configuration (and set `home` / `siteurl` back to `https://jinzhang.42.fr`):
 
 ```yaml
 ports:

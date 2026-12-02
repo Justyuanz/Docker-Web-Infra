@@ -15,11 +15,9 @@ The stack contains:
 From the repository root:
 
 ```bash
-cd srcs
-cp .env.example .env
-chmod u=rw,go= .env
-# Edit .env and replace every change_me value.
-cd ..
+cp secrets/.env.example srcs/.env
+chmod u=rw,go= srcs/.env
+# Edit srcs/.env and replace every change_me value.
 make
 ```
 
@@ -111,7 +109,7 @@ For example, `boss42` is acceptable. `admin`, `administrator`, `Admin-login`, or
 
 ## Managing credentials
 
-Real credentials are stored only in the local `srcs/.env`, which is ignored by Git. `srcs/.env.example` contains the required variable names but no real credentials. Keep `srcs/.env` readable only by your user and never commit or share it.
+Real credentials are stored only in the local `srcs/.env`, which is ignored by Git. `secrets/.env.example` contains the required variable names but no real credentials. Keep `srcs/.env` readable only by your user and never commit or share it.
 
 The initialization scripts use these values when the volumes are first created. Editing `.env` later does not automatically change accounts already stored in WordPress or MariaDB; update those accounts explicitly or recreate the project data only when losing the existing content is acceptable.
 

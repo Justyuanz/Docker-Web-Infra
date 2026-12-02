@@ -36,7 +36,7 @@ A virtual machine runs a complete guest operating system and its own kernel, whi
 
 ### Secrets vs environment variables
 
-Environment variables are convenient for non-secret configuration and for passing values into containers. Docker secrets expose confidential values as mounted files and are useful for larger or production deployments. This project keeps its local configuration in `srcs/.env`, which is ignored by Git, while `srcs/.env.example` documents the required keys without containing real credentials.
+Environment variables are convenient for non-secret configuration and for passing values into containers. Docker secrets expose confidential values as mounted files and are useful for larger or production deployments. This project keeps its local configuration in `srcs/.env`, which is ignored by Git, while `secrets/.env.example` documents the required keys without containing real credentials.
 
 ### Docker network vs host network
 
@@ -53,10 +53,8 @@ Before running the project, make sure the domain is mapped to localhost.
 Create the local environment file and replace every `change_me` value:
 
 ```bash
-cd srcs
-cp .env.example .env
-chmod u=rw,go= .env
-cd ..
+cp secrets/.env.example srcs/.env
+chmod u=rw,go= srcs/.env
 ```
 
 Do not commit `srcs/.env`. Its default `DATA_DIR=${HOME}/data` stores persistent data below the current user's home directory.
@@ -115,9 +113,10 @@ inception/
 ├── README.md
 ├── USER_DOC.md
 ├── DEV_DOC.md
+├── secrets/
+│   └── .env.example
 └── srcs/
     ├── .env
-    ├── .env.example
     ├── docker-compose.yml
     └── requirements/
         ├── mariadb/
